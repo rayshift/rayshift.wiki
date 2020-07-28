@@ -77,7 +77,7 @@ Example request:
 Response:
 `{"status":200,"response":{},"message":"in queue"}`
 
-You should then requery this endpoint every 3-5 seconds until you get a response.
+You should then requery this endpoint every 2-3 seconds until you get a response other than processing or in queue.
 
 * Status code `503`: Server under maintenance
 * Status code `404`: User not found
