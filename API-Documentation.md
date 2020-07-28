@@ -77,7 +77,7 @@ Example request:
 Response:
 `{"status":200,"response":{},"message":"in queue"}`
 
-You should then requery this endpoint every 2-3 seconds until you get a response other than processing or in queue.
+You should then requery this endpoint every 1-2 seconds until you get a response other than processing or in queue. If you are running a lookup bot, please let us know the IP address for rate limit whitelisting.
 
 * Status code `503`: Server under maintenance
 * Status code `404`: User not found
