@@ -84,7 +84,7 @@ You should then requery this endpoint every 3-5 seconds until you get a response
 * Status code `200`: Processing / in queue / finished
 * Status code `500`: Internal failure
 
-A successful response will have `message` "finished" and return the same `response` result as the lookup endpoint.
+A completed lookup will have `message` "finished" and return the same `response` result as the lookup endpoint.
 
 For example:
 ```
