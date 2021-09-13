@@ -33,9 +33,10 @@ Success:
         "name": "Name",
         "code": "123456789",
         "lastLogin": 1595859008,
+        "guid": "b4a791ee-6e80-4297-b95d-0d4caf1fdaf5",
         "decks": {
-            "0": "/static/images/deck/jp/123456789/1595864824/normal_t.png",
-            "1": "/static/images/deck/jp/123456789/1595864824/event_t.png"
+            "0": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/1/1.png",
+            "1": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/8/1.png"
         }
     },
     "message": "ok"
@@ -50,9 +51,22 @@ Failure:
 }
 ```
 
-`both_t` is also available to show both decks (not currently in the API). You should never call the /static/images URLs without first verifying a user exists through the support/decks API.
+As of 15th September 2021, the deck image format has changed. The old format is only supported for older images that were previously generated.
 
-You can also replace `normal_t`, `event_t` and `both_t` with `normal`, `event` or `both` to get an image with a black background.
+The new format of the URL is: `string region, int friendId, Guid guid, int decksToStack, int flags`
+* `region` is `na` or `jp` only
+* `guid` is a unique reference to a particular lookup returned by the API.
+* `decksToStack` should be a bitmask of the decks you want stacking. `1/2/4` = Main Deck 1/2/3, `8/16/32` = Event Deck 1/2/3. Eg `1+8 = 9` will give you the first Main Deck and Event Deck stacked.
+* `flags` should be a bitmask of the following options:
+```
+None = 0,
+Transparent = 1,
+TemplateOnly = 2,
+DisableCustomImages = 4,
+HighResolution = 8,
+NoCommandCodes = 16
+```
+For a transparent, high resolution image with no command codes, you would use 1 + 8 + 16 = 25.
 
 ## Private API Endpoints
 These API endpoints require authentication.
@@ -95,10 +109,11 @@ For example:
         "name": "Player Name",
         "code": "123456789",
         "lastLogin": 1595959565,
+        "guid": "b4a791ee-6e80-4297-b95d-0d4caf1fdaf5",
         "decks": {
-            "0": "/static/images/deck/jp/123456789/1595976026/normal_t.png",
-            "1": "/static/images/deck/jp/123456789/1595976026/event_t.png"
-        },
+            "0": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/1/1.png",
+            "1": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/8/1.png"
+        }
         "time": 1595976021425
     },
     "message": "finished"
