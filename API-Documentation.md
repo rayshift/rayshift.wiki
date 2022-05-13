@@ -59,7 +59,7 @@ Failure:
 }
 ```
 
-* `decksPresent` shows which decks exist (1/2/4 = normal 1/2/3, 8/16/32 = event 1/2/3) 
+* `decksPresent` shows which decks exist (see documentation below)
 
 ### Image generation
 **Endpoint:** `https://rayshift.io/static/images/deck-gen/{string region}/{int friendId}/{Guid guid}/{int decksToStack}/{int flags}.png`
