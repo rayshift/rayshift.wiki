@@ -34,6 +34,14 @@ Success:
         "code": "123456789",
         "lastLogin": 1595859008,
         "guid": "b4a791ee-6e80-4297-b95d-0d4caf1fdaf5",
+        "decksPresent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "decks": {
             "0": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/1/1.png",
             "1": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/8/1.png"
@@ -56,6 +64,7 @@ As of 15th September 2021, the deck image format has changed. The old format is 
 The new format of the URL is: `string region, int friendId, Guid guid, int decksToStack, int flags`
 * `region` is `na` or `jp` only
 * `guid` is a unique reference to a particular lookup returned by the API.
+* `decksPresent` shows which decks exist (1/2/3 = normal 1/2/3, 4/5/6 = event 1/2/3 - to get bitmask ID do `1 >> deck`) 
 * `decksToStack` should be a bitmask of the decks you want stacking. `1/2/4` = Main Deck 1/2/3, `8/16/32` = Event Deck 1/2/3. Eg `1+8 = 9` will give you the first Main Deck and Event Deck stacked.
 * `flags` should be a bitmask of the following options:
 ```
