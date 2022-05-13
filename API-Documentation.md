@@ -35,12 +35,12 @@ Success:
         "lastLogin": 1595859008,
         "guid": "b4a791ee-6e80-4297-b95d-0d4caf1fdaf5",
         "decksPresent": [
-          0,
           1,
           2,
-          3,
           4,
-          5
+          8,
+          16,
+          32
         ],
         "decks": {
             "0": "/static/images/deck-gen/jp/123456789/b4a791ee-6e80-4297-b95d-0d4caf1fdaf5/1/1.png",
@@ -59,12 +59,17 @@ Failure:
 }
 ```
 
+* `decksPresent` shows which decks exist (1/2/4 = normal 1/2/3, 8/16/32 = event 1/2/3) 
+
+### Image generation
+**Endpoint:** `https://rayshift.io/static/images/deck-gen/{string region}/{int friendId}/{Guid guid}/{int decksToStack}/{int flags}.png`
+
+**Request type:** GET
+
 As of 15th September 2021, the deck image format has changed. The old format is only supported for older images that were previously generated.
 
-The new format of the URL is: `string region, int friendId, Guid guid, int decksToStack, int flags`
 * `region` is `na` or `jp` only
 * `guid` is a unique reference to a particular lookup returned by the API.
-* `decksPresent` shows which decks exist (1/2/3 = normal 1/2/3, 4/5/6 = event 1/2/3 - to get bitmask ID do `1 >> deck`) 
 * `decksToStack` should be a bitmask of the decks you want stacking. `1/2/4` = Main Deck 1/2/3, `8/16/32` = Event Deck 1/2/3. Eg `1+8 = 9` will give you the first Main Deck and Event Deck stacked.
 * `flags` should be a bitmask of the following options:
 ```
@@ -76,6 +81,8 @@ HighResolution = 8,
 NoCommandCodes = 16
 ```
 For a transparent, high resolution image with no command codes, you would use 1 + 8 + 16 = 25.
+
+e.g. `https://rayshift.io/static/images/deck-gen/jp/123456789/6865c360-1b4b-43c0-b080-0edb5baeea8d/63/9.png` generates a full 6 deck image `(1+2+4+8+16+32=63)`, with high resolution and transparency `(1+8=9)`, for a JP friend id `123456789` and deck guid `6865c360-1b4b-43c0-b080-0edb5baeea8d`.
 
 ## Private API Endpoints
 These API endpoints require authentication.
