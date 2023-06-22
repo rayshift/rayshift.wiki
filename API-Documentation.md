@@ -2,6 +2,8 @@
 
 The rayshift API is available at https://rayshift.io/api/v1. It uses a JSON format. The response is in JSON format for all text-based APIs.
 
+Swagger documentation is at https://rayshift.io/api/v1 and may be more up to date than this document.
+
 ### Rate limit
 API end points are rate limited. If you exceed this rate limit, you will receive a response such as:
 ```
