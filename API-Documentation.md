@@ -80,7 +80,8 @@ Transparent = 1,
 TemplateOnly = 2,
 DisableCustomImages = 4,
 HighResolution = 8,
-NoCommandCodes = 16
+NoCommandCodes = 16,
+NoAppendSkills = 32
 ```
 For a transparent, high resolution image with no command codes, you would use 1 + 8 + 16 = 25.
 
